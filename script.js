@@ -1,39 +1,34 @@
-// ======================================
-// LOADER
-// ======================================
+/* ==========================================================================
+   MODERN AMBIENT DEVELOPER PORTFOLIO - JAVASCRIPT
+   Handles: Preloader, Dynamic Role Typing, Scroll Progress, Scroll Spy,
+   Interactive Certificate Modal, and Navigation
+   ========================================================================== */
 
+// ======================================
+// 1. PRELOADER
+// ======================================
 window.addEventListener("load", () => {
-
-    const loader =
-        document.getElementById("loader");
-
-    setTimeout(() => {
-
-        loader.style.opacity = "0";
-
+    const loader = document.getElementById("loader");
+    if (loader) {
         setTimeout(() => {
-
-            loader.style.display = "none";
-
+            loader.style.opacity = "0";
+            setTimeout(() => {
+                loader.style.display = "none";
+            }, 500);
         }, 600);
-
-    }, 1000);
-
+    }
 });
 
 // ======================================
-// TYPING ANIMATION
+// 2. TYPING ANIMATION
 // ======================================
-
-const typingText =
-    document.getElementById("typing");
-
+const typingText = document.getElementById("typing");
 const words = [
-    "AI & GenAI Developer",
-    "Full Stack Developer",
-    "Software Engineer",
-    "LLM & RAG Builder",
-    "Problem Solver"
+    "AI & GenAI Developer.",
+    "Full-Stack Developer.",
+    "LLM & RAG Architect.",
+    "AI Agents Engineer.",
+    "Software Engineer."
 ];
 
 let wordIndex = 0;
@@ -41,456 +36,134 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
-
     if (!typingText) return;
 
-    const currentWord =
-        words[wordIndex];
+    const currentWord = words[wordIndex];
 
     if (!deleting) {
-
-        typingText.textContent =
-            currentWord.substring(
-                0,
-                charIndex + 1
-            );
-
+        typingText.textContent = currentWord.substring(0, charIndex + 1);
         charIndex++;
 
-        if (
-            charIndex ===
-            currentWord.length
-        ) {
-
+        if (charIndex === currentWord.length) {
             deleting = true;
-
-            setTimeout(
-                typeEffect,
-                1500
-            );
-
+            setTimeout(typeEffect, 2000);
             return;
         }
-
     } else {
-
-        typingText.textContent =
-            currentWord.substring(
-                0,
-                charIndex - 1
-            );
-
+        typingText.textContent = currentWord.substring(0, charIndex - 1);
         charIndex--;
 
         if (charIndex === 0) {
-
             deleting = false;
-
-            wordIndex++;
-
-            if (
-                wordIndex ===
-                words.length
-            ) {
-
-                wordIndex = 0;
-
-            }
-
+            wordIndex = (wordIndex + 1) % words.length;
         }
-
     }
 
-    setTimeout(
-        typeEffect,
-        deleting ? 60 : 100
-    );
-
+    setTimeout(typeEffect, deleting ? 45 : 90);
 }
 
 typeEffect();
 
 // ======================================
-// SCROLL PROGRESS BAR
+// 3. SCROLL PROGRESS BAR
 // ======================================
+window.addEventListener("scroll", () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    const bar = document.getElementById("progress-bar");
+    if (bar) bar.style.width = progress + "%";
+});
 
-window.addEventListener(
-    "scroll",
-    () => {
+// ======================================
+// 4. NAVBAR ACTIVE TRACKING & SCROLL STATE
+// ======================================
+const header = document.querySelector(".header");
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".navbar a");
 
-        const scrollTop =
-            document.documentElement.scrollTop;
-
-        const scrollHeight =
-            document.documentElement.scrollHeight -
-            document.documentElement.clientHeight;
-
-        const progress =
-            (scrollTop / scrollHeight) * 100;
-
-        document.getElementById(
-            "progress-bar"
-        ).style.width =
-            progress + "%";
-
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 40) {
+        header?.classList.add("scrolled");
+    } else {
+        header?.classList.remove("scrolled");
     }
-);
 
-// ======================================
-// REVEAL ANIMATION
-// ======================================
-
-const revealElements = document.querySelectorAll(
-    ".reveal, .stat-box, .skill-card, .project-card, .certificate-card"
-);
-
-if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-
-            entries.forEach((entry) => {
-
-                if (!entry.isIntersecting) return;
-
-                entry.target.classList.add("active", "show");
-
-                observer.unobserve(entry.target);
-
-            });
-
-        },
-        {
-            threshold: 0.2,
-            rootMargin: "0px 0px -10% 0px"
+    let current = "";
+    sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 200;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
         }
-    );
-
-    revealElements.forEach((element, index) => {
-
-        element.style.setProperty(
-            "--reveal-delay",
-            `${index * 90}ms`
-        );
-
-        revealObserver.observe(element);
-
     });
 
-} else {
-
-    revealElements.forEach((element) => {
-
-        element.classList.add("active", "show");
-
+    navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
     });
-
-}
-
-// ======================================
-// ACTIVE NAVBAR
-// ======================================
-
-const sections =
-    document.querySelectorAll("section");
-
-const navLinks =
-    document.querySelectorAll(".navbar a");
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        let current = "";
-
-        sections.forEach(
-            (section) => {
-
-                const sectionTop =
-                    section.offsetTop - 200;
-
-                if (
-                    window.scrollY >=
-                    sectionTop
-                ) {
-
-                    current =
-                        section.getAttribute(
-                            "id"
-                        );
-
-                }
-
-            }
-        );
-
-        navLinks.forEach(
-            (link) => {
-
-                link.classList.remove(
-                    "active"
-                );
-
-                if (
-                    link.getAttribute(
-                        "href"
-                    ) ===
-                    "#" + current
-                ) {
-
-                    link.classList.add(
-                        "active"
-                    );
-
-                }
-
-            }
-        );
-
-    }
-);
+});
 
 // ======================================
-// MOBILE MENU
+// 5. MOBILE MENU TOGGLE
 // ======================================
-
 const menuIcon = document.getElementById("menu-icon");
 const navbar = document.querySelector(".navbar");
 
 if (menuIcon && navbar) {
-
     menuIcon.addEventListener("click", () => {
-
         navbar.classList.toggle("active");
-
     });
 
     navLinks.forEach((link) => {
-
         link.addEventListener("click", () => {
-
             navbar.classList.remove("active");
-
         });
-
     });
-
 }
 
 // ======================================
-// CERTIFICATE MODAL
+// 6. CERTIFICATE MODAL
 // ======================================
-
-const modal =
-    document.getElementById(
-        "certificateModal"
-    );
-
-const certificateFrame =
-    document.getElementById(
-        "certificateFrame"
-    );
-
-const closeBtn =
-    document.querySelector(
-        ".close-btn"
-    );
+const modal = document.getElementById("certificateModal");
+const certificateFrame = document.getElementById("certificateFrame");
+const closeBtn = document.querySelector(".close-btn");
 
 function openCertificate(file) {
-
-    if (!modal) return;
-
-    modal.style.display =
-        "block";
-
-    certificateFrame.src =
-        file;
-
+    if (!modal || !certificateFrame) return;
+    certificateFrame.src = file;
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
-
-    modal.style.display =
-        "none";
-
+    if (!modal || !certificateFrame) return;
+    modal.style.display = "none";
     certificateFrame.src = "";
-
+    document.body.style.overflow = "auto";
 }
 
 if (closeBtn) {
-
-    closeBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
+    closeBtn.addEventListener("click", closeModal);
 }
 
-window.addEventListener(
-    "click",
-    (e) => {
-
-        if (
-            e.target === modal
-        ) {
-
-            closeModal();
-
-        }
-
+window.addEventListener("click", (e) => {
+    if (e.target === modal) {
+        closeModal();
     }
-);
+});
 
-document.addEventListener(
-    "keydown",
-    (e) => {
-
-        if (
-            e.key === "Escape"
-        ) {
-
-            closeModal();
-
-        }
-
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeModal();
     }
+});
+
+// ======================================
+// 7. CONSOLE LOG
+// ======================================
+console.log(
+    "%c⚡ Developer Portfolio Loaded Successfully: Shaik Subhan Basha ⚡",
+    "color: #a855f7; font-weight: bold; font-size: 13px;"
 );
-
-// ======================================
-// BACK TO TOP BUTTON
-// ======================================
-
-const topBtn =
-    document.getElementById(
-        "topBtn"
-    );
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (
-            window.scrollY > 400
-        ) {
-
-            topBtn.style.display =
-                "block";
-
-        } else {
-
-            topBtn.style.display =
-                "none";
-
-        }
-
-    }
-);
-
-topBtn.addEventListener(
-    "click",
-    () => {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior:
-                "smooth"
-
-        });
-
-    }
-);
-
-// ======================================
-// HEADER SHADOW
-// ======================================
-
-const header =
-    document.querySelector(".header");
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (
-            window.scrollY > 50
-        ) {
-
-            header.style.boxShadow =
-                "0 10px 30px rgba(0,0,0,.08)";
-
-        } else {
-
-            header.style.boxShadow =
-                "none";
-
-        }
-
-    }
-);
-
-// ======================================
-// SCROLL DOWN BUTTON
-// ======================================
-
-const scrollDown =
-    document.querySelector(
-        ".scroll-down a"
-    );
-
-if (scrollDown) {
-
-    scrollDown.addEventListener(
-        "click",
-        (e) => {
-
-            e.preventDefault();
-
-            document
-                .querySelector(
-                    "#about"
-                )
-                .scrollIntoView({
-
-                    behavior:
-                        "smooth"
-
-                });
-
-        }
-    );
-
-}
-
-// ======================================
-// CURRENT YEAR
-// ======================================
-
-const yearElement =
-    document.getElementById(
-        "year"
-    );
-
-if (yearElement) {
-
-    yearElement.textContent =
-        new Date().getFullYear();
-
-}
-// ======================================
-// CONSOLE MESSAGE
-// ======================================
-
-console.log(`
-🚀 Portfolio Loaded Successfully
-
-Developer:
-Shaik Subhan Basha
-
-GitHub:
-https://github.com/subhan-bashaa
-
-LinkedIn:
-https://www.linkedin.com/in/subhanbashaa
-`);
