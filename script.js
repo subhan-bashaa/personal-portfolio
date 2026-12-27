@@ -1,138 +1,89 @@
 /* ==========================================================================
-   MODERN AMBIENT DEVELOPER PORTFOLIO - JAVASCRIPT
-   Handles: Preloader, Dynamic Role Typing, Scroll Progress, Scroll Spy,
-   Interactive Certificate Modal, and Navigation
+   SHAIK SUBHAN BASHA — PORTFOLIO INTERACTIVITY
+   Handles: Scroll Progress, Sticky Glass Navbar & Scroll Spy, Mobile Menu,
+   Certificate Modal Viewer, and Demo Placeholder Feedback
    ========================================================================== */
 
 // ======================================
-// 1. PRELOADER
+// 1. SCROLL PROGRESS, NAVBAR & SCROLL SPY
 // ======================================
-window.addEventListener("load", () => {
-    const loader = document.getElementById("loader");
-    if (loader) {
-        setTimeout(() => {
-            loader.style.opacity = "0";
-            setTimeout(() => {
-                loader.style.display = "none";
-            }, 500);
-        }, 600);
-    }
-});
+const navbarHeader = document.getElementById("navbar");
+const progressBar = document.getElementById("progress-bar");
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
 
-// ======================================
-// 2. TYPING ANIMATION
-// ======================================
-const typingText = document.getElementById("typing");
-const words = [
-    "AI & GenAI Developer.",
-    "Full-Stack Developer.",
-    "LLM & RAG Architect.",
-    "AI Agents Engineer.",
-    "Software Engineer."
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-    if (!typingText) return;
-
-    const currentWord = words[wordIndex];
-
-    if (!deleting) {
-        typingText.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
-
-        if (charIndex === currentWord.length) {
-            deleting = true;
-            setTimeout(typeEffect, 2000);
-            return;
-        }
-    } else {
-        typingText.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-
-        if (charIndex === 0) {
-            deleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-        }
-    }
-
-    setTimeout(typeEffect, deleting ? 45 : 90);
-}
-
-typeEffect();
-
-// ======================================
-// 3. SCROLL PROGRESS BAR
-// ======================================
-window.addEventListener("scroll", () => {
+function updateScrollUI() {
     const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
     const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = (scrollTop / scrollHeight) * 100;
-    const bar = document.getElementById("progress-bar");
-    if (bar) bar.style.width = progress + "%";
-});
 
-// ======================================
-// 4. NAVBAR ACTIVE TRACKING & SCROLL STATE
-// ======================================
-const header = document.querySelector(".header");
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".navbar a");
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 40) {
-        header?.classList.add("scrolled");
-    } else {
-        header?.classList.remove("scrolled");
+    if (progressBar && scrollHeight > 0) {
+        progressBar.style.width = `${(scrollTop / scrollHeight) * 100}%`;
     }
 
-    let current = "";
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 200;
-        if (window.scrollY >= sectionTop) {
-            current = section.getAttribute("id");
+    if (navbarHeader) {
+        navbarHeader.classList.toggle("scrolled", window.scrollY > 24);
+    }
+
+    if (sections.length && navLinks.length) {
+        let currentId = sections[0].getAttribute("id");
+        sections.forEach((section) => {
+            const top = section.offsetTop - 140;
+            if (window.scrollY >= top) {
+                currentId = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+    }
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+window.addEventListener("load", updateScrollUI);
+
+// ======================================
+// 2. MOBILE NAVIGATION TOGGLE
+// ======================================
+const menuToggle = document.getElementById("menuToggle");
+const navLinksContainer = document.getElementById("navLinks");
+
+if (menuToggle && navLinksContainer) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navLinksContainer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        const icon = menuToggle.querySelector("i");
+        if (icon) {
+            icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
         }
     });
 
-    navLinks.forEach((link) => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-        }
-    });
-});
-
-// ======================================
-// 5. MOBILE MENU TOGGLE
-// ======================================
-const menuIcon = document.getElementById("menu-icon");
-const navbar = document.querySelector(".navbar");
-
-if (menuIcon && navbar) {
-    menuIcon.addEventListener("click", () => {
-        navbar.classList.toggle("active");
-    });
-
-    navLinks.forEach((link) => {
+    navLinksContainer.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-            navbar.classList.remove("active");
+            navLinksContainer.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            const icon = menuToggle.querySelector("i");
+            if (icon) {
+                icon.className = "fa-solid fa-bars";
+            }
         });
     });
 }
 
 // ======================================
-// 6. CERTIFICATE MODAL
+// 3. CERTIFICATE MODAL VIEWER
 // ======================================
 const modal = document.getElementById("certificateModal");
 const certificateFrame = document.getElementById("certificateFrame");
-const closeBtn = document.querySelector(".close-btn");
+const modalTitle = document.getElementById("modalTitle");
+const closeModalBtn = document.getElementById("closeModalBtn");
 
-function openCertificate(file) {
+function openCertificate(file, title = "Certificate Viewer") {
     if (!modal || !certificateFrame) return;
     certificateFrame.src = file;
+    if (modalTitle) {
+        modalTitle.textContent = title;
+    }
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
 }
@@ -141,11 +92,11 @@ function closeModal() {
     if (!modal || !certificateFrame) return;
     modal.style.display = "none";
     certificateFrame.src = "";
-    document.body.style.overflow = "auto";
+    document.body.style.overflow = "";
 }
 
-if (closeBtn) {
-    closeBtn.addEventListener("click", closeModal);
+if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
 }
 
 window.addEventListener("click", (e) => {
@@ -161,9 +112,26 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ======================================
-// 7. CONSOLE LOG
+// 4. LIVE DEMO PLACEHOLDER TOAST
 // ======================================
-console.log(
-    "%c⚡ Developer Portfolio Loaded Successfully: Shaik Subhan Basha ⚡",
-    "color: #a855f7; font-weight: bold; font-size: 13px;"
-);
+const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
+let toastTimeout;
+
+function showToast(message) {
+    if (!toast || !toastMessage) return;
+    toastMessage.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3400);
+}
+
+document.querySelectorAll("[data-demo-placeholder]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const projectName = btn.getAttribute("data-demo-placeholder") || "Project";
+        showToast(`${projectName} Live Demo URL placeholder — update href in index.html.`);
+    });
+});

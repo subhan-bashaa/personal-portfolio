@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verified Certifications | Subhan Dev</title>
+    <title>Verified Certifications | Shaik Subhan Basha</title>
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
@@ -12,307 +12,156 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <style>
-        .certificates-page {
-            min-height: 100vh;
-            padding: 130px 8% 80px;
-            max-width: 1240px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .certificates-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .certificates-header h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(2.2rem, 4.2vw, 3rem);
-            font-weight: 900;
-            color: #FFFFFF;
-            margin-bottom: 14px;
-            letter-spacing: -0.5px;
-        }
-
-        .certificates-header h1 span {
-            color: var(--accent-gold);
-        }
-
-        .certificates-header p {
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: auto;
-            font-size: 1rem;
-            line-height: 1.7;
-        }
-
-        .certificate-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 26px;
-            align-items: stretch;
-        }
-
-        .cert-card-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-card);
-            border-radius: 22px;
-            padding: 32px 28px;
-            box-shadow: var(--shadow-card);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cert-card-box:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 16px 36px rgba(251, 191, 36, 0.15);
-        }
-
-        .cert-card-box i.cert-icon {
-            font-size: 2.2rem;
-            color: var(--accent-gold);
-            margin-bottom: 18px;
-        }
-
-        .cert-card-box h3 {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #FFFFFF;
-            margin-bottom: 8px;
-        }
-
-        .cert-card-box p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
-        .cert-btn-action {
-            margin-top: auto;
-            width: 100%;
-            text-align: center;
-            padding: 11px 20px;
-            border-radius: 25px;
-            font-family: var(--font-heading);
-            font-size: 0.84rem;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            border: 1px solid var(--border-card);
-            background: var(--bg-inner);
-            color: #FFFFFF;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .cert-btn-action:hover {
-            background: var(--accent-gold);
-            color: #0A0B1E;
-            border-color: var(--accent-gold);
-            box-shadow: var(--gold-shadow);
-            transform: translateY(-2px);
-        }
-
-        .back-home {
-            text-align: center;
-            margin-top: 60px;
-        }
-    </style>
 </head>
 
 <body>
-    <!-- FLOATING LIGHT CAPSULE NAVBAR -->
-    <div class="header-wrapper">
-        <header class="header-capsule">
-            <a href="index.html" class="logo-brand">
-                <div class="logo-brand-icon">S</div>
-                <span class="logo-brand-text">Subhan <span>Dev</span></span>
-            </a>
-
-            <nav class="nav-menu">
-                <a href="index.html" class="btn-hire-me" style="padding: 8px 22px; font-size: 0.82rem;">&larr; Back to Portfolio</a>
-            </nav>
-        </header>
+    <div class="bg-ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--1"></div>
+        <div class="ambient-orb ambient-orb--2"></div>
     </div>
 
-    <section class="certificates-page">
-        <div class="certificates-header">
-            <span class="section-tag">Credentials</span>
-            <h1>Verified <span>Certifications</span></h1>
-            <p>
-                Professional certifications and virtual internships in Artificial Intelligence, Cloud Computing, Full Stack Web Development, Data Science, and Software Systems.
-            </p>
-        </div>
+    <div id="progress-bar"></div>
 
-        <div class="certificate-grid">
-            <!-- L4G GENERATIVE AI VIRTUAL INTERNSHIP -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-brain cert-icon"></i>
-                <h3>Generative AI Virtual Internship</h3>
-                <p>L4G Solutions &amp; Google for Developers (10 Weeks, 22 Badges, Vertex AI &amp; Gemini API)</p>
-                <button onclick="openCertificate('certificates/l4g-generative-ai.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
+    <!-- Sticky Glass Navbar -->
+    <header class="navbar-header" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-mark">S</span>
+                <span>Subhan <span class="accent">Basha</span></span>
+            </a>
 
-            <!-- EDUSKILLS PYTHON FULL STACK INTERNSHIP -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-python cert-icon"></i>
-                <h3>Python Full Stack Internship</h3>
-                <p>EduSkills Academy &amp; AICTE Virtual Internship (Django, MySQL, Git, REST APIs)</p>
-                <button onclick="openCertificate('certificates/Python Fullstack Developer Virtual Internship.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- AWS GENERATIVE AI -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-aws cert-icon"></i>
-                <h3>AWS Generative AI Foundations</h3>
-                <p>AWS Academy &amp; Generative AI Specialization (Foundation Models, Bedrock, Prompting)</p>
-                <a href="https://www.credly.com" target="_blank" class="cert-btn-action">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Verified Credential
-                </a>
-            </div>
-
-            <!-- AWS ML -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-aws cert-icon"></i>
-                <h3>AWS Machine Learning Foundations</h3>
-                <p>AWS Academy Certification in Machine Learning Pipelines and Algorithms</p>
-                <button onclick="openCertificate('certificates/aws-machine-learning.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- AWS DATA -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-aws cert-icon"></i>
-                <h3>AWS Data Engineering</h3>
-                <p>AWS Academy Certification in Data Lakes, Redshift, and Pipeline Architecture</p>
-                <button onclick="openCertificate('certificates/aws-data-engineering.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- IBM WEB -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-globe cert-icon"></i>
-                <h3>IBM Web Development</h3>
-                <p>Comprehensive certification covering HTML5, CSS3, JavaScript, and Web Architecture</p>
-                <button onclick="openCertificate('certificates/ibm-web-development.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- IBM CLOUD -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-cloud cert-icon"></i>
-                <h3>IBM Cloud Computing</h3>
-                <p>Introduction to Cloud Computing, IaaS, PaaS, SaaS, and Cloud Native Deployments</p>
-                <button onclick="openCertificate('certificates/ibm-cloud-computing.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- QUANTUM -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-atom cert-icon"></i>
-                <h3>Quantum Fundamentals</h3>
-                <p>WISER Quantum Program certification in Quantum Computing principles and Qubits</p>
-                <button onclick="openCertificate('certificates/quantum-fundamentals.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- DATA SCIENCE -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-chart-line cert-icon"></i>
-                <h3>Introduction To Data Science</h3>
-                <p>Cisco Networking Academy certification in Data Analysis, Modeling, and Analytics</p>
-                <button onclick="openCertificate('certificates/introduction-to-data-science.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- PYTHON ESSENTIALS 1 -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-python cert-icon"></i>
-                <h3>Python Essentials 1</h3>
-                <p>Cisco Networking Academy &amp; Python Institute certification in Core Python</p>
-                <button onclick="openCertificate('certificates/python-essentials-1.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- PYTHON ESSENTIALS 2 -->
-            <div class="cert-card-box">
-                <i class="fa-brands fa-python cert-icon"></i>
-                <h3>Python Essentials 2</h3>
-                <p>Cisco Networking Academy &amp; Python Institute certification in Advanced Python OOP</p>
-                <button onclick="openCertificate('certificates/python-essentials-2.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- HACKERRANK SQL -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-database cert-icon"></i>
-                <h3>SQL (Basic)</h3>
-                <p>HackerRank verified skill certification in Relational Queries and Data Operations</p>
-                <button onclick="openCertificate('certificates/sql-basic.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- SERVICENOW -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-shield-halved cert-icon"></i>
-                <h3>ServiceNow Micro-Certification</h3>
-                <p>Welcome to ServiceNow Platform Architecture and Enterprise Automation</p>
-                <button onclick="openCertificate('certificates/servicenow-micro-certification.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-
-            <!-- SQL NOSQL -->
-            <div class="cert-card-box">
-                <i class="fa-solid fa-server cert-icon"></i>
-                <h3>SQL vs NoSQL</h3>
-                <p>Scaler Topics certification in Database Paradigms and Architectural Trade-offs</p>
-                <button onclick="openCertificate('certificates/sql-nosql.pdf')" class="cert-btn-action">
-                    <i class="fa-solid fa-award"></i> View Certificate
-                </button>
-            </div>
-        </div>
-
-        <div class="back-home">
-            <a href="index.html" class="btn-white-pill" style="padding: 13px 36px; font-size: 0.9rem;">
-                &larr; Back to Portfolio
+            <a href="index.html#certifications" class="btn btn-outline btn-sm">
+                <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
             </a>
         </div>
-    </section>
+    </header>
 
-    <!-- CERTIFICATE MODAL -->
-    <div id="certificateModal" class="modal">
+    <main>
+        <section class="section">
+            <div class="section-header section-header--center">
+                <span class="section-eyebrow"><i class="fa-solid fa-award"></i> Credentials</span>
+                <h1 class="section-title">Verified <span class="text-gradient">Certifications</span></h1>
+                <p class="section-subtitle">
+                    Certifications and virtual internships across Generative AI, Machine Learning, Cloud Computing, Web Development, and SQL.
+                </p>
+            </div>
+
+            <div class="certs-grid">
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-brands fa-aws"></i></div>
+                        <span class="cert-issuer-badge">AWS</span>
+                    </div>
+                    <h3 class="cert-title">AWS &ndash; Generative AI Foundations</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">AWS Academy Generative AI specialization covering foundation models and prompting.</p>
+                    <div class="cert-action-row">
+                        <a href="https://www.credly.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Verified Credential
+                        </a>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="cert-issuer-badge">HackerRank</span>
+                    </div>
+                    <h3 class="cert-title">HackerRank &ndash; SQL (Basic)</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">Verified skill certification in relational queries and SQL data operations.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/sql-basic.pdf', 'HackerRank — SQL (Basic)')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-globe"></i></div>
+                        <span class="cert-issuer-badge">IBM</span>
+                    </div>
+                    <h3 class="cert-title">IBM &ndash; Web Development (HTML, CSS and JavaScript)</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">Certification covering HTML5, CSS3, JavaScript, and modern web architecture.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/ibm-web-development.pdf', 'IBM — Web Development')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-brands fa-aws"></i></div>
+                        <span class="cert-issuer-badge">AWS</span>
+                    </div>
+                    <h3 class="cert-title">AWS &ndash; Machine Learning Foundations</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">AWS Academy certification in machine learning pipelines and core algorithms.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/aws-machine-learning.pdf', 'AWS — Machine Learning Foundations')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <span class="cert-issuer-badge">Cisco</span>
+                    </div>
+                    <h3 class="cert-title">Cisco &ndash; Introduction to Data Science</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">Cisco Networking Academy certification in data analysis and analytics.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/introduction-to-data-science.pdf', 'Cisco — Introduction to Data Science')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-brain"></i></div>
+                        <span class="cert-issuer-badge">L4G</span>
+                    </div>
+                    <h3 class="cert-title">Generative AI Virtual Internship</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">L4G Solution Private Limited — 10 weeks, 22 skill badges, Vertex AI &amp; Gemini API.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/l4g-generative-ai.pdf', 'L4G Generative AI Virtual Internship')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-brands fa-python"></i></div>
+                        <span class="cert-issuer-badge">EduSkills</span>
+                    </div>
+                    <h3 class="cert-title">Python Full Stack Virtual Internship</h3>
+                    <p class="project-desc" style="margin-bottom: 0;">EduSkills Academy — Python, Django, MySQL, HTML, CSS, JavaScript, Git &amp; GitHub.</p>
+                    <div class="cert-action-row">
+                        <button type="button" onclick="openCertificate('certificates/Python Fullstack Developer Virtual Internship.pdf', 'Python Full Stack Virtual Internship')" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 <strong>Shaik Subhan Basha</strong> &mdash; Software Development &bull; Artificial Intelligence &bull; Generative AI</p>
+    </footer>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
-                <h4>Verified Certificate Viewer</h4>
-                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <h4 id="modalTitle">Certificate Viewer</h4>
+                <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close certificate viewer">&times;</button>
             </div>
             <iframe id="certificateFrame" src="" title="Certificate Preview"></iframe>
         </div>

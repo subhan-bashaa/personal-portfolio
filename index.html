@@ -4,554 +4,691 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subhan Dev — Shaik Subhan Basha | Portfolio</title>
-    <meta name="description" content="Official portfolio of Shaik Subhan Basha — Computer Science student at MVGR College of Engineering (2023-2027), AI & GenAI Developer, and Full-Stack Engineer.">
+    <title>Shaik Subhan Basha | Software Development &amp; AI Portfolio</title>
+    <meta name="description" content="Portfolio of Shaik Subhan Basha — Computer Science undergraduate at MVGR College of Engineering passionate about Software Development, Artificial Intelligence, and Generative AI.">
 
-    <!-- Stylesheets -->
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Fonts Preconnect -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
+    <!-- Font Awesome & Devicon Technology Logos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
     <!-- AOS (Animate on Scroll) -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Ambient Purple Glows -->
+    <div class="bg-ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--1"></div>
+        <div class="ambient-orb ambient-orb--2"></div>
+        <div class="ambient-orb ambient-orb--3"></div>
+    </div>
 
-    <!-- Scroll Progress Indicator -->
+    <!-- Scroll Progress Bar -->
     <div id="progress-bar"></div>
 
-    <!-- Minimalist Preloader -->
-    <div id="loader">
-        <div class="loader-radar"></div>
-        <div class="loader-text">SUBHAN DEV</div>
-    </div>
-
-    <!-- FLOATING LIGHT CAPSULE NAVBAR (IKRAM DEV STYLE) -->
-    <div class="header-wrapper">
-        <header class="header-capsule">
-            <a href="#home" class="logo-brand">
-                <div class="logo-brand-icon">S</div>
-                <span class="logo-brand-text">Subhan <span>Dev</span></span>
+    <!-- Sticky Glass Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="navbar-container">
+            <a href="#home" class="nav-logo">
+                <span class="nav-logo-mark">S</span>
+                <span>Subhan <span class="accent">Basha</span></span>
             </a>
 
-            <nav class="nav-menu">
-                <a href="#home" class="active">Home</a>
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-                <a href="#education">Education</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="certificates.html">Certificates</a>
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </nav>
 
-            <a href="#contact" class="btn-hire-me">Hire Me</a>
-
-            <button class="hamburger" id="menu-icon" aria-label="Toggle Navigation">
+            <button class="nav-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
-        </header>
-    </div>
-
-    <!-- HERO SECTION (IKRAM DEV SPLIT LAYOUT WITH PURPLE AURA PORTRAIT) -->
-    <section id="home" class="hero">
-        <div class="hero-content-grid">
-
-            <!-- Left Column: Title with Golden Yellow Punchline, Bio, Buttons -->
-            <div class="hero-text-col" data-aos="fade-right" data-aos-duration="900">
-                <h1 class="hero-main-title">
-                    AI &amp; GenAI Systems That Perform<br>
-                    <span class="text-gold">Fast, Scalable &amp; Intelligent</span>
-                </h1>
-
-                <p class="hero-description">
-                    Hi, I'm <strong>Shaik Subhan Basha</strong> &mdash; Computer Science student passionate about software development and building real-world applications, with hands-on experience in full-stack development and Generative AI. Pursuing B.Tech CSE at <strong>MVGR College of Engineering</strong> (2023&ndash;2027 | CGPA: 8.81/10).
-                </p>
-
-                <!-- Action Buttons: White Pill Button + Outline Gold -->
-                <div class="hero-btns-flex">
-                    <a href="#projects" class="btn-white-pill">
-                        View Projects
-                    </a>
-                    <a href="resume/resume_subhanbasha.pdf" target="_blank" class="btn-outline-gold">
-                        <i class="fa-solid fa-file-pdf"></i> View Resume
-                    </a>
-                    <a href="resume/resume_subhanbasha.pdf" download class="btn-outline-gold">
-                        <i class="fa-solid fa-download"></i> Download CV
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right Column: Developer Portrait in Dark Suit with Purple Aura -->
-            <div class="hero-portrait-col" data-aos="fade-left" data-aos-duration="1000">
-                <div class="portrait-glow-frame">
-                    <img src="pic-subhan.jpeg" alt="Shaik Subhan Basha - Subhan Dev">
-                </div>
-            </div>
-
         </div>
-    </section>
+    </header>
 
-    <!-- SIGNATURE SECTION: WHAT I DO BEST (3-COLUMN GOLDEN YELLOW CARDS) -->
-    <section id="services" class="services-section">
-        <div class="services-header" data-aos="fade-up">
-            <span class="services-tag">My Expertise</span>
-            <h2 class="services-title">What I Do <span class="text-gold">Best</span></h2>
-            <p class="services-subtitle">
-                From autonomous AI agents and RAG pipelines to scalable full-stack web applications, I build solutions that are fast, reliable, and production-ready.
-            </p>
-        </div>
+    <main>
+        <!-- ==============================================================
+             HERO SECTION
+             ============================================================== -->
+        <section id="home" class="section hero">
+            <div class="hero-grid">
+                <div class="hero-content" data-aos="fade-up" data-aos-duration="750">
+                    <div class="hero-greeting">
+                        <span class="wave-dot" aria-hidden="true"></span>
+                        <span>Hello! I am <strong>Shaik Subhan Basha</strong></span>
+                    </div>
 
-        <!-- 3 Signature Golden Yellow Feature Cards -->
-        <div class="yellow-cards-grid">
-            
-            <!-- Card 1: GenAI & RAG Architectures -->
-            <div class="yellow-service-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="yellow-card-icon">
-                    <i class="fa-solid fa-brain"></i>
-                </div>
-                <h3>GenAI &amp; RAG Systems</h3>
-                <p>
-                    Designing document research assistants and semantic search pipelines with chunking, embeddings, ChromaDB, Gemini, Groq, and source citation verification.
-                </p>
-                <div class="yellow-card-arrow">
-                    DocuMind AI &rarr;
-                </div>
-            </div>
+                    <h1 class="hero-title">
+                        Building Intelligent Solutions Through <span class="text-gradient">Software &amp; AI.</span>
+                    </h1>
 
-            <!-- Card 2: Autonomous AI Agents -->
-            <div class="yellow-service-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="yellow-card-icon">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
-                <h3>AI Agents &amp; MCP Tooling</h3>
-                <p>
-                    Developing intelligent assistants using Google ADK, Gemini API, and Model Context Protocol (MCP) tools for domain guidance, safety filters, and autonomous workflows.
-                </p>
-                <div class="yellow-card-arrow">
-                    HealthLink Agent &rarr;
-                </div>
-            </div>
+                    <p class="hero-description">
+                        I'm a Computer Science undergraduate passionate about software development, Generative AI, and building intelligent applications that solve real-world problems.
+                    </p>
 
-            <!-- Card 3: Full-Stack Web Engineering -->
-            <div class="yellow-service-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="yellow-card-icon">
-                    <i class="fa-solid fa-layer-group"></i>
-                </div>
-                <h3>Full-Stack Development</h3>
-                <p>
-                    Building end-to-end web applications with React.js, Node.js, Express.js, Python, Flask, FastAPI, REST APIs, and relational databases like MySQL and PostgreSQL.
-                </p>
-                <div class="yellow-card-arrow">
-                    PrivyLens AI &rarr;
-                </div>
-            </div>
+                    <div class="hero-pillars" aria-label="Core Focus Areas">
+                        <span class="pillar-pill"><i class="fa-solid fa-code"></i> Software Development</span>
+                        <span class="pillar-pill"><i class="fa-solid fa-brain"></i> Artificial Intelligence</span>
+                        <span class="pillar-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Generative AI</span>
+                    </div>
 
-        </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">About Me</span>
-            <h2 class="heading">Career <span>Objective</span></h2>
-            <p class="section-subtitle">Passionate Computer Science student and software engineer</p>
-        </div>
-
-        <div class="about-card-wrapper" data-aos="fade-up" data-aos-delay="150">
-            <h3>Hello! I am Shaik Subhan Basha</h3>
-            <p class="about-lead">
-                Computer Science student passionate about software development and building real-world applications, with hands-on experience in full-stack development. Seeking an opportunity to contribute to innovative products and grow as a Software Engineer.
-            </p>
-            <p style="color: var(--text-muted); margin-bottom: 24px;">
-                <i class="fa-solid fa-location-dot" style="color: var(--accent-gold); margin-right: 6px;"></i> <strong>Location:</strong> Kadapa, Andhra Pradesh &nbsp;|&nbsp; 
-                <i class="fa-solid fa-phone" style="color: var(--accent-gold); margin-right: 6px;"></i> <strong>Phone:</strong> +91 9030749518 &nbsp;|&nbsp; 
-                <i class="fa-solid fa-envelope" style="color: var(--accent-gold); margin-right: 6px;"></i> <strong>Email:</strong> subhanbasha.025@gmail.com
-            </p>
-
-            <!-- Key Stats Navy Grid (Matching Resume Qualifications) -->
-            <div class="stats-navy-grid">
-                <div class="stat-navy-box">
-                    <div class="stat-navy-number">8.81</div>
-                    <div class="stat-navy-label">B.Tech CGPA (MVGR)</div>
-                </div>
-                <div class="stat-navy-box">
-                    <div class="stat-navy-number">977</div>
-                    <div class="stat-navy-label">Intermediate / 1000</div>
-                </div>
-                <div class="stat-navy-box">
-                    <div class="stat-navy-number">600</div>
-                    <div class="stat-navy-label">SSC / 600 (100%)</div>
-                </div>
-                <div class="stat-navy-box">
-                    <div class="stat-navy-number">02</div>
-                    <div class="stat-navy-label">Dual Internships</div>
-                </div>
-            </div>
-
-            <!-- Focus Areas -->
-            <div class="about-pills-row">
-                <span class="about-tag-pill"><i class="fa-solid fa-code" style="color: var(--accent-gold);"></i> Full-Stack Software Engineering</span>
-                <span class="about-tag-pill"><i class="fa-solid fa-brain" style="color: var(--accent-gold);"></i> LLMs, RAG &amp; Prompt Engineering</span>
-                <span class="about-tag-pill"><i class="fa-solid fa-robot" style="color: var(--accent-gold);"></i> Autonomous AI Agents</span>
-                <span class="about-tag-pill"><i class="fa-solid fa-database" style="color: var(--accent-gold);"></i> Data Structures &amp; DBMS</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION SECTION (EXACTLY 3 FIELDS FROM RESUME WITH CORRECT YEARS) -->
-    <section id="education" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">Education</span>
-            <h2 class="heading">Academic <span>Qualifications</span></h2>
-            <p class="section-subtitle">Educational background as documented in official resume</p>
-        </div>
-
-        <div class="education-container" data-aos="fade-up" data-aos-delay="150">
-            <div class="education-stack">
-                
-                <!-- Field 1: B.Tech (2023 - 2027) -->
-                <div class="edu-card">
-                    <div class="edu-card-header">
-                        <div>
-                            <h3>B.Tech &ndash; Computer Science and Engineering</h3>
-                            <div class="edu-institution">MVGR College of Engineering</div>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            View My Projects <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            Contact Me
+                        </a>
+                        <div class="hero-socials">
+                            <a href="https://github.com/subhan-bashaa" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/subhanbashaa" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
                         </div>
-                        <span class="edu-score-badge">CGPA: 8.81 / 10</span>
-                    </div>
-                    <div class="edu-meta-tags">
-                        <span><i class="fa-regular fa-calendar"></i> 2023 &ndash; 2027</span>
-                        <span><i class="fa-solid fa-graduation-cap"></i> Undergraduate Degree</span>
-                        <span><i class="fa-solid fa-location-dot"></i> Vizianagaram, Andhra Pradesh</span>
                     </div>
                 </div>
 
-                <!-- Field 2: Intermediate MPC (2021 - 2023) -->
-                <div class="edu-card">
-                    <div class="edu-card-header">
-                        <div>
-                            <h3>Intermediate (MPC)</h3>
-                            <div class="edu-institution">Vagdevi Junior College</div>
+                <!-- Glowing Purple Orbital Visual -->
+                <div class="hero-visual" data-aos="zoom-in" data-aos-duration="850">
+                    <div class="hero-glow-backdrop" aria-hidden="true"></div>
+                    <div class="hero-orbit">
+                        <div class="orbit-ring" aria-hidden="true"></div>
+                        <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+                        <div class="orbit-node orbit-node--1" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="orbit-node orbit-node--2" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+                        <div class="orbit-node orbit-node--3" aria-hidden="true"><i class="fa-solid fa-terminal"></i></div>
+                        <div class="portrait-frame">
+                            <img src="pic-subhan.jpeg" alt="Shaik Subhan Basha">
                         </div>
-                        <span class="edu-score-badge">Marks: 977 / 1000</span>
                     </div>
-                    <div class="edu-meta-tags">
-                        <span><i class="fa-regular fa-calendar"></i> 2021 &ndash; 2023</span>
-                        <span><i class="fa-solid fa-book-open"></i> Higher Secondary (Class XII)</span>
-                        <span><i class="fa-solid fa-location-dot"></i> Andhra Pradesh</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             ABOUT ME & EDUCATION SECTION
+             ============================================================== -->
+        <section id="about" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow"><i class="fa-regular fa-user"></i> About Me</span>
+                <h2 class="section-title">Background &amp; <span class="text-gradient">Education</span></h2>
+                <p class="section-subtitle">
+                    Computer Science undergraduate focused on practical software engineering and Generative AI systems.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card about-bio" data-aos="fade-up" data-aos-delay="100">
+                    <p>
+                        I'm a Computer Science and Engineering undergraduate at MVGR College of Engineering (2023–2027). I have a strong interest in software development, modern technologies, and AI-powered applications.
+                    </p>
+                    <p>
+                        I enjoy building practical applications, exploring Generative AI, and continuously improving my technical skills.
+                    </p>
+                    <div class="about-meta-row">
+                        <span class="about-meta-item">
+                            <i class="fa-solid fa-location-dot"></i> Kadapa, Andhra Pradesh, India
+                        </span>
+                        <a href="resume/resume_subhanbasha.pdf" target="_blank" class="about-meta-item" style="text-decoration: none;">
+                            <i class="fa-solid fa-file-pdf"></i> View Resume
+                        </a>
                     </div>
                 </div>
 
-                <!-- Field 3: SSC (2020 - 2021) -->
-                <div class="edu-card">
-                    <div class="edu-card-header">
-                        <div>
-                            <h3>SSC (Secondary School Certificate)</h3>
-                            <div class="edu-institution">Vengamamba High School</div>
+                <div class="education-list" data-aos="fade-up" data-aos-delay="180">
+                    <article class="edu-card">
+                        <div class="edu-info">
+                            <h3>MVGR College of Engineering</h3>
+                            <div class="edu-degree">B.Tech CSE</div>
+                            <span class="edu-years"><i class="fa-regular fa-calendar"></i> 2023–2027</span>
                         </div>
-                        <span class="edu-score-badge">Marks: 600 / 600 (100%)</span>
+                        <span class="edu-score">CGPA: 8.88/10</span>
+                    </article>
+
+                    <article class="edu-card">
+                        <div class="edu-info">
+                            <h3>Vagdevi Junior College</h3>
+                            <div class="edu-degree">Intermediate (MPC)</div>
+                            <span class="edu-years"><i class="fa-regular fa-calendar"></i> 2021&ndash;2023</span>
+                        </div>
+                        <span class="edu-score">977/1000</span>
+                    </article>
+
+                    <article class="edu-card">
+                        <div class="edu-info">
+                            <h3>Vengamamba High School</h3>
+                            <div class="edu-degree">SSC</div>
+                            <span class="edu-years"><i class="fa-regular fa-calendar"></i> 2020&ndash;2021</span>
+                        </div>
+                        <span class="edu-score">600/600</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TECHNICAL SKILLS SECTION
+             ============================================================== -->
+        <section id="skills" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> Tech Stack</span>
+                <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
+                <p class="section-subtitle">
+                    Core computer science foundations, full-stack web technologies, and modern Generative AI tooling.
+                </p>
+            </div>
+
+            <div class="skills-categories">
+                <!-- Programming Languages -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="80">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-code"></i> Programming Languages</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="devicon-python-plain colored"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="devicon-java-plain colored"></i>
+                            <span>Java</span>
+                        </div>
                     </div>
-                    <div class="edu-meta-tags">
-                        <span><i class="fa-regular fa-calendar"></i> 2020 &ndash; 2021</span>
-                        <span><i class="fa-solid fa-award"></i> Secondary School (Class X)</span>
-                        <span><i class="fa-solid fa-location-dot"></i> Andhra Pradesh</span>
+                </div>
+
+                <!-- Core Computer Science -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="120">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-microchip"></i> Core Computer Science</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-cubes" style="color: #c084fc;"></i>
+                            <span>OOP</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="devicon-linux-plain" style="color: #e9d5ff;"></i>
+                            <span>Operating Systems</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-table" style="color: #a855f7;"></i>
+                            <span>DBMS</span>
+                        </div>
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- TECHNICAL SKILLS SECTION (ONLY WHAT IS MENTIONED IN RESUME) -->
-    <section id="skills" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">Technical Competencies</span>
-            <h2 class="heading">Technical <span>Skills</span></h2>
-            <p class="section-subtitle">Technologies and competencies verified from resume</p>
-        </div>
-
-        <div class="skills-grid">
-            <!-- Languages: Python, Java -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="100">
-                <h3><i class="fa-solid fa-code" style="color: var(--accent-gold);"></i> Languages</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">Python</span>
-                    <span class="skill-chip">Java</span>
-                </div>
-            </div>
-
-            <!-- Core CS -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="150">
-                <h3><i class="fa-solid fa-microchip" style="color: var(--accent-gold);"></i> Core CS</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">OOPs</span>
-                    <span class="skill-chip">Data Structures &amp; Algorithms</span>
-                    <span class="skill-chip">OS</span>
-                    <span class="skill-chip">DBMS</span>
-                </div>
-            </div>
-
-            <!-- Web Technologies -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="200">
-                <h3><i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Web Technologies</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">HTML</span>
-                    <span class="skill-chip">CSS</span>
-                    <span class="skill-chip">React.js</span>
-                </div>
-            </div>
-
-            <!-- Backend -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="250">
-                <h3><i class="fa-solid fa-server" style="color: var(--accent-gold);"></i> Backend</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">Node.js</span>
-                    <span class="skill-chip">Express.js</span>
-                    <span class="skill-chip">REST APIs</span>
-                </div>
-            </div>
-
-            <!-- Databases -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="300">
-                <h3><i class="fa-solid fa-database" style="color: var(--accent-gold);"></i> Databases</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">MySQL</span>
-                    <span class="skill-chip">PostgreSQL</span>
-                </div>
-            </div>
-
-            <!-- Tools & Platforms: Git, GitHub, Antigravity (NO DOCKER) -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="350">
-                <h3><i class="fa-solid fa-screwdriver-wrench" style="color: var(--accent-gold);"></i> Tools &amp; Platforms</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">Git</span>
-                    <span class="skill-chip">GitHub</span>
-                    <span class="skill-chip">Antigravity</span>
-                </div>
-            </div>
-
-            <!-- AI / GenAI (Span Full on Large) -->
-            <div class="skill-card-item" data-aos="fade-up" data-aos-delay="400" style="grid-column: 1 / -1;">
-                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-gold);"></i> AI / GenAI</h3>
-                <div class="skill-chips-flex">
-                    <span class="skill-chip">LLMs</span>
-                    <span class="skill-chip">Generative AI</span>
-                    <span class="skill-chip">Prompt Engineering</span>
-                    <span class="skill-chip">AI Agents</span>
-                    <span class="skill-chip">Gemini API</span>
-                    <span class="skill-chip">Ollama</span>
-                    <span class="skill-chip">RAG</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTERNSHIP SECTION (EXACTLY FROM RESUME) -->
-    <section id="experience" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">Experience</span>
-            <h2 class="heading">Work <span>Internships</span></h2>
-            <p class="section-subtitle">Real-world experience documented in resume</p>
-        </div>
-
-        <div class="experience-stack">
-            <!-- Internship 1: L4G Generative AI Virtual Intern -->
-            <div class="internship-card" data-aos="fade-up" data-aos-delay="150">
-                <div class="internship-header">
-                    <div>
-                        <h3>Generative AI Virtual Intern</h3>
-                        <div class="internship-company">L4G Solution Private Limited</div>
+                <!-- Frontend -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="160">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-desktop"></i> Frontend</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="devicon-html5-plain colored"></i>
+                            <span>HTML</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="devicon-css3-plain colored"></i>
+                            <span>CSS</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="devicon-react-original colored"></i>
+                            <span>React.js</span>
+                        </div>
                     </div>
-                    <span class="internship-status-tag">May 2026 &ndash; July 2026</span>
                 </div>
-                <div class="internship-desc">
-                    <p style="margin-bottom: 8px;">&bull; Completed a 10-week Generative AI internship covering LLMs, Prompt Engineering, Vertex AI, Responsible AI.</p>
-                    <p>&bull; Built AI applications using Gemini API and completed 22 skill badges during the internship.</p>
+
+                <!-- Backend -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-server"></i> Backend</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="devicon-nodejs-plain colored"></i>
+                            <span>Node.js</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-plug" style="color: #c084fc;"></i>
+                            <span>REST APIs</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="internship-actions-row">
-                    <button class="btn-card-action" onclick="openCertificate('internship/L4G Generative AI Virtual Internship.pdf')">
-                        <i class="fa-solid fa-certificate"></i> View L4G Certificate
-                    </button>
-                    <a href="internship/L4G Generative AI Virtual Internship.pdf" download class="btn-card-action">
-                        <i class="fa-solid fa-download"></i> Download
+
+                <!-- Databases -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="240">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-database"></i> Databases</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="devicon-mysql-original colored"></i>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="9" cy="12" r="6" fill="#FF6446" fill-opacity="0.9"/>
+                                <circle cx="15" cy="12" r="6" fill="#3B82F6" fill-opacity="0.85"/>
+                            </svg>
+                            <span>ChromaDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-category-card" data-aos="fade-up" data-aos-delay="280">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="devicon-git-plain colored"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="devicon-github-original" style="color: #ffffff;"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2L19.5 20H15.8L14.2 16H9.8L8.2 20H4.5L12 2ZM12 7.5L10.6 12.8H13.4L12 7.5Z" fill="#C084FC"/>
+                            </svg>
+                            <span>Antigravity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Technologies -->
+                <div class="skill-category-card skill-category-card--wide" data-aos="fade-up" data-aos-delay="320">
+                    <h3 class="skill-category-title"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Technologies</h3>
+                    <div class="skill-logos-grid">
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-sparkles fa-wand-magic-sparkles" style="color: #d8b4fe;"></i>
+                            <span>Generative AI</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-brain" style="color: #c084fc;"></i>
+                            <span>LLMs</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-magnifying-glass-chart" style="color: #a855f7;"></i>
+                            <span>RAG</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <i class="fa-solid fa-robot" style="color: #e9d5ff;"></i>
+                            <span>AI Agents</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z" fill="url(#geminiGrad)"/>
+                                <defs>
+                                    <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#60A5FA"/>
+                                        <stop offset="1" stop-color="#C084FC"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span>Gemini API</span>
+                        </div>
+                        <div class="skill-logo-tile">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="13" r="7" stroke="#E9D5FF" stroke-width="1.8"/>
+                                <path d="M9 7L8 3.5M15 7L16 3.5" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="9.8" cy="12" r="1" fill="#E9D5FF"/>
+                                <circle cx="14.2" cy="12" r="1" fill="#E9D5FF"/>
+                                <path d="M10.5 15C11.5 15.8 12.5 15.8 13.5 15" stroke="#E9D5FF" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Ollama</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PROJECTS SECTION
+             ============================================================== -->
+        <section id="projects" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-rocket"></i> Featured Work</span>
+                <h2 class="section-title">Selected <span class="text-gradient">Projects</span></h2>
+                <p class="section-subtitle">
+                    Intelligent software systems and AI-powered applications built with modern full-stack and LLM architectures.
+                </p>
+            </div>
+
+            <div class="projects-stack">
+                <!-- Project 1: DocuMind AI -->
+                <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card-top">
+                        <div class="project-icon-badge"><i class="fa-solid fa-file-lines"></i></div>
+                        <span class="project-tag">RAG &bull; Document AI</span>
+                    </div>
+
+                    <h3 class="project-title">DocuMind AI</h3>
+                    <p class="project-desc">
+                        An AI-powered document assistant that processes uploaded PDFs and provides context-aware answers.
+                    </p>
+
+                    <ul class="project-features">
+                        <li><i class="fa-solid fa-check"></i> Semantic Search</li>
+                        <li><i class="fa-solid fa-check"></i> Document Embeddings</li>
+                        <li><i class="fa-solid fa-check"></i> AI Summarization</li>
+                        <li><i class="fa-solid fa-check"></i> Source Citations</li>
+                    </ul>
+
+                    <div class="project-tech-list">
+                        <span class="tech-pill">React.js</span>
+                        <span class="tech-pill">Flask</span>
+                        <span class="tech-pill">Gemini API</span>
+                        <span class="tech-pill">Groq API</span>
+                        <span class="tech-pill">ChromaDB</span>
+                        <span class="tech-pill">RAG</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <!-- TODO: Replace href with actual DocuMind AI Live Demo URL -->
+                        <a href="#live-demo-placeholder" class="btn btn-primary btn-sm" data-demo-placeholder="DocuMind AI">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                        </a>
+                        <!-- TODO: Update with specific DocuMind AI repository URL if desired -->
+                        <a href="https://github.com/subhan-bashaa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: HealthLink Agent -->
+                <article class="project-card" data-aos="fade-up" data-aos-delay="180">
+                    <div class="project-card-top">
+                        <div class="project-icon-badge"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <span class="project-tag">AI Agent &bull; MCP</span>
+                    </div>
+
+                    <h3 class="project-title">HealthLink Agent</h3>
+                    <p class="project-desc">
+                        An AI-powered healthcare application designed to provide intelligent health-related assistance.
+                    </p>
+
+                    <ul class="project-features">
+                        <li><i class="fa-solid fa-check"></i> AI-powered healthcare assistance</li>
+                        <li><i class="fa-solid fa-check"></i> External API integrations</li>
+                        <li><i class="fa-solid fa-check"></i> MCP tool integrations</li>
+                        <li><i class="fa-solid fa-check"></i> AI safety-focused automated interactions</li>
+                    </ul>
+
+                    <div class="project-tech-list">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">FastAPI</span>
+                        <span class="tech-pill">Google ADK</span>
+                        <span class="tech-pill">Gemini API</span>
+                        <span class="tech-pill">MCP Tools</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <!-- TODO: Replace href with actual HealthLink Agent Live Demo URL -->
+                        <a href="#live-demo-placeholder" class="btn btn-primary btn-sm" data-demo-placeholder="HealthLink Agent">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                        </a>
+                        <!-- TODO: Update with specific HealthLink Agent repository URL if desired -->
+                        <a href="https://github.com/subhan-bashaa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: PrivyLens AI -->
+                <article class="project-card" data-aos="fade-up" data-aos-delay="260">
+                    <div class="project-card-top">
+                        <div class="project-icon-badge"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="project-tag">Web App &amp; Extension</span>
+                    </div>
+
+                    <h3 class="project-title">PrivyLens AI</h3>
+                    <p class="project-desc">
+                        An AI-powered web application and Chrome extension designed to analyze privacy policies.
+                    </p>
+
+                    <ul class="project-features">
+                        <li><i class="fa-solid fa-check"></i> Privacy Policy Summarization</li>
+                        <li><i class="fa-solid fa-check"></i> Privacy Risk Assessment</li>
+                        <li><i class="fa-solid fa-check"></i> Simplifying Complex Terms</li>
+                    </ul>
+
+                    <div class="project-tech-list">
+                        <span class="tech-pill">React.js</span>
+                        <span class="tech-pill">Node.js</span>
+                        <span class="tech-pill">Express.js</span>
+                        <span class="tech-pill">Gemini API</span>
+                        <span class="tech-pill">Groq API</span>
+                        <span class="tech-pill">ChromaDB</span>
+                        <span class="tech-pill">PostgreSQL</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <!-- TODO: Update with specific PrivyLens AI repository URL if desired -->
+                        <a href="https://github.com/subhan-bashaa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fa-brands fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             INTERNSHIP EXPERIENCE SECTION
+             ============================================================== -->
+        <section id="experience" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-briefcase"></i> Experience</span>
+                <h2 class="section-title">Internship <span class="text-gradient">Experience</span></h2>
+                <p class="section-subtitle">
+                    Hands-on industry training in Generative AI and Python Full Stack Development.
+                </p>
+            </div>
+
+            <div class="experience-timeline">
+                <!-- Internship 1 -->
+                <article class="experience-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="experience-header">
+                        <div class="experience-role-wrap">
+                            <div class="experience-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <h3 class="experience-role">Generative AI Virtual Intern</h3>
+                                <div class="experience-company">L4G Solution Private Limited</div>
+                            </div>
+                        </div>
+                        <span class="experience-date">May 2026 &ndash; July 2026</span>
+                    </div>
+
+                    <ul class="experience-bullets">
+                        <li><i class="fa-solid fa-angle-right"></i> Completed a 10-week internship covering LLMs, Prompt Engineering, Vertex AI, and Responsible AI.</li>
+                        <li><i class="fa-solid fa-angle-right"></i> Built AI applications using the Gemini API.</li>
+                        <li><i class="fa-solid fa-angle-right"></i> Completed 22 skill badges.</li>
+                    </ul>
+
+                    <div class="experience-actions">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('internship/L4G Generative AI Virtual Internship.pdf', 'L4G Generative AI Virtual Internship')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Internship 2 -->
+                <article class="experience-card" data-aos="fade-up" data-aos-delay="180">
+                    <div class="experience-header">
+                        <div class="experience-role-wrap">
+                            <div class="experience-icon"><i class="fa-brands fa-python"></i></div>
+                            <div>
+                                <h3 class="experience-role">Python Full Stack Development Intern</h3>
+                                <div class="experience-company">EduSkills Academy</div>
+                            </div>
+                        </div>
+                        <span class="experience-date">January 2026 &ndash; March 2026</span>
+                    </div>
+
+                    <ul class="experience-bullets">
+                        <li><i class="fa-solid fa-angle-right"></i> Developed web applications using Python, Django, MySQL, HTML, CSS, and JavaScript.</li>
+                        <li><i class="fa-solid fa-angle-right"></i> Used Git and GitHub for version control.</li>
+                    </ul>
+
+                    <div class="experience-actions">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('internship/Python Fullstack Developer Virtual Internship.pdf', 'Python Full Stack Development Internship')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             CERTIFICATIONS SECTION
+             ============================================================== -->
+        <section id="certifications" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-award"></i> Credentials</span>
+                <h2 class="section-title">Verified <span class="text-gradient">Certifications</span></h2>
+                <p class="section-subtitle">
+                    Industry-recognized certifications across Generative AI, Machine Learning, Web Development, SQL, and Data Science.
+                </p>
+            </div>
+
+            <div class="certs-grid">
+                <article class="cert-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-brands fa-aws"></i></div>
+                        <span class="cert-issuer-badge">AWS</span>
+                    </div>
+                    <h3 class="cert-title">AWS &ndash; Generative AI Foundations</h3>
+                    <div class="cert-action-row">
+                        <a href="certificates.html" class="btn btn-outline btn-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Details
+                        </a>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-aos="fade-up" data-aos-delay="120">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="cert-issuer-badge">HackerRank</span>
+                    </div>
+                    <h3 class="cert-title">HackerRank &ndash; SQL (Basic)</h3>
+                    <div class="cert-action-row">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('certificates/sql-basic.pdf', 'HackerRank — SQL (Basic)')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-globe"></i></div>
+                        <span class="cert-issuer-badge">IBM</span>
+                    </div>
+                    <h3 class="cert-title">IBM &ndash; Web Development (HTML, CSS and JavaScript)</h3>
+                    <div class="cert-action-row">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('certificates/ibm-web-development.pdf', 'IBM — Web Development')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-brands fa-aws"></i></div>
+                        <span class="cert-issuer-badge">AWS</span>
+                    </div>
+                    <h3 class="cert-title">AWS &ndash; Machine Learning Foundations</h3>
+                    <div class="cert-action-row">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('certificates/aws-machine-learning.pdf', 'AWS — Machine Learning Foundations')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="cert-card-head">
+                        <div class="cert-issuer-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <span class="cert-issuer-badge">Cisco</span>
+                    </div>
+                    <h3 class="cert-title">Cisco &ndash; Introduction to Data Science</h3>
+                    <div class="cert-action-row">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCertificate('certificates/introduction-to-data-science.pdf', 'Cisco — Introduction to Data Science')">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="certs-more-wrap" data-aos="fade-up">
+                <a href="certificates.html" class="btn btn-outline btn-sm">
+                    View Full Credentials Archive <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             CONTACT SECTION
+             ============================================================== -->
+        <section id="contact" class="section">
+            <div class="contact-box" data-aos="zoom-in">
+                <span class="section-eyebrow"><i class="fa-regular fa-paper-plane"></i> Contact</span>
+                <h2>Let's Build Something <span class="text-gradient">Together.</span></h2>
+                <p>
+                    I'm always interested in connecting with people, exploring new technologies, and working on meaningful projects.
+                </p>
+
+                <div class="contact-grid">
+                    <a href="mailto:subhanbasha.025@gmail.com" class="contact-pill">
+                        <i class="fa-solid fa-envelope"></i> subhanbasha.025@gmail.com
+                    </a>
+                    <span class="contact-pill">
+                        <i class="fa-solid fa-location-dot"></i> Kadapa, Andhra Pradesh, India
+                    </span>
+                    <a href="https://github.com/subhan-bashaa" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/subhanbashaa" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
                     </a>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <!-- Internship 2: Python Full Stack Development Intern -->
-            <div class="internship-card" data-aos="fade-up" data-aos-delay="250">
-                <div class="internship-header">
-                    <div>
-                        <h3>Python Full Stack Development Intern</h3>
-                        <div class="internship-company">EduSkills Academy</div>
-                    </div>
-                    <span class="internship-status-tag">January 2026 &ndash; March 2026</span>
-                </div>
-                <div class="internship-desc">
-                    <p style="margin-bottom: 8px;">&bull; Developed and tested web applications using Python, Django, MySQL, HTML, CSS, and JavaScript.</p>
-                    <p>&bull; Used Git and GitHub for version control across internship tasks.</p>
-                </div>
-                <div class="internship-actions-row">
-                    <button class="btn-card-action" onclick="openCertificate('internship/Python Fullstack Developer Virtual Internship.pdf')">
-                        <i class="fa-solid fa-certificate"></i> View EduSkills Certificate
-                    </button>
-                    <a href="internship/Python Fullstack Developer Virtual Internship.pdf" download class="btn-card-action">
-                        <i class="fa-solid fa-download"></i> Download
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION (EXACTLY 3 PROJECTS FROM RESUME) -->
-    <section id="projects" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">Featured Projects</span>
-            <h2 class="heading">Featured <span>Projects</span></h2>
-            <p class="section-subtitle">Real-world software products and AI systems from resume</p>
-        </div>
-
-        <div class="projects-grid">
-            <!-- Project 1: DocuMind AI -->
-            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="project-top-row">
-                    <span class="project-category-tag">RAG &bull; LLMs</span>
-                    <a href="https://github.com/subhan-bashaa" target="_blank" style="color: var(--text-muted);"><i class="fab fa-github"></i></a>
-                </div>
-                <h3>DocuMind AI</h3>
-                <div style="font-size: 0.9rem; color: var(--text-body); line-height: 1.7; margin-bottom: 20px; flex-grow: 1;">
-                    <p style="margin-bottom: 8px;">&bull; Developed a RAG-based document research assistant that uses LLMs to answer questions from uploaded PDFs with source citations.</p>
-                    <p>&bull; Implemented semantic search, document embeddings, and AI-powered summarization using Gemini/Groq.</p>
-                </div>
-                <div class="project-tech-tags">
-                    <span class="tech-tag-pill">React.js</span>
-                    <span class="tech-tag-pill">Flask</span>
-                    <span class="tech-tag-pill">Gemini</span>
-                    <span class="tech-tag-pill">Groq</span>
-                    <span class="tech-tag-pill">ChromaDB</span>
-                    <span class="tech-tag-pill">RAG</span>
-                </div>
-            </div>
-
-            <!-- Project 2: HealthLink Agent -->
-            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="project-top-row">
-                    <span class="project-category-tag">AI Agent &bull; Healthcare</span>
-                    <a href="https://github.com/subhan-bashaa" target="_blank" style="color: var(--text-muted);"><i class="fab fa-github"></i></a>
-                </div>
-                <h3>HealthLink Agent</h3>
-                <div style="font-size: 0.9rem; color: var(--text-body); line-height: 1.7; margin-bottom: 20px; flex-grow: 1;">
-                    <p style="margin-bottom: 8px;">&bull; Developed an AI-powered healthcare assistant using Google ADK and Gemini API.</p>
-                    <p>&bull; Integrated MCP tools for secure medical guidance and AI safety features.</p>
-                </div>
-                <div class="project-tech-tags">
-                    <span class="tech-tag-pill">Python</span>
-                    <span class="tech-tag-pill">FastAPI</span>
-                    <span class="tech-tag-pill">Google ADK</span>
-                    <span class="tech-tag-pill">Gemini API</span>
-                    <span class="tech-tag-pill">MCP</span>
-                </div>
-            </div>
-
-            <!-- Project 3: PrivyLens AI (OnGoing) -->
-            <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="project-top-row">
-                    <span class="project-category-tag" style="background: rgba(37, 99, 235, 0.15); color: #38BDF8;">OnGoing &bull; Privacy AI</span>
-                    <a href="https://github.com/subhan-bashaa" target="_blank" style="color: var(--text-muted);"><i class="fab fa-github"></i></a>
-                </div>
-                <h3>PrivyLens AI</h3>
-                <div style="font-size: 0.9rem; color: var(--text-body); line-height: 1.7; margin-bottom: 20px; flex-grow: 1;">
-                    <p>&bull; Building an AI-powered privacy policy analyzer using LLMs for policy summarization and privacy risk assessment.</p>
-                </div>
-                <div class="project-tech-tags">
-                    <span class="tech-tag-pill">React.js</span>
-                    <span class="tech-tag-pill">Node.js</span>
-                    <span class="tech-tag-pill">Express.js</span>
-                    <span class="tech-tag-pill">REST APIs</span>
-                    <span class="tech-tag-pill">Gemini/Groq API</span>
-                    <span class="tech-tag-pill">PostgreSQL</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CERTIFICATES HIGHLIGHT -->
-    <section class="section">
-        <div class="cert-banner-box" data-aos="zoom-in">
-            <h3>Verified Certifications</h3>
-            <p>
-                AWS &bull; HackerRank &bull; IBM &bull; Cisco &bull; Google for Developers
-            </p>
-            <a href="certificates.html" class="btn-white-pill" style="font-size: 0.88rem; padding: 13px 32px;">
-                View All Certifications &rarr;
-            </a>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section">
-        <div class="section-title" data-aos="fade-up">
-            <span class="section-tag">Contact</span>
-            <h2 class="heading">Get In <span>Touch</span></h2>
-            <p class="section-subtitle">Open to Software Engineering and AI Developer opportunities</p>
-        </div>
-
-        <div class="contact-card" data-aos="fade-up" data-aos-delay="150">
-            <h3>Let's Connect &amp; Collaborate</h3>
-            <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto;">
-                Feel free to reach out directly via email, phone, or connect with me across professional platforms.
-            </p>
-
-            <div class="contact-chips-row">
-                <a href="mailto:subhanbasha.025@gmail.com" class="contact-chip-btn">
-                    <i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i> subhanbasha.025@gmail.com
-                </a>
-                <a href="tel:+919030749518" class="contact-chip-btn">
-                    <i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i> +91 9030749518
-                </a>
-                <a href="https://github.com/subhan-bashaa" target="_blank" class="contact-chip-btn">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/subhanbashaa" target="_blank" class="contact-chip-btn">
-                    <i class="fab fa-linkedin-in" style="color: #0A66C2;"></i> LinkedIn
-                </a>
-                <a href="https://leetcode.com/u/subhanbasha0/" target="_blank" class="contact-chip-btn">
-                    <i class="fa-solid fa-code" style="color: #FFA116;"></i> LeetCode
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 <strong>Shaik Subhan Basha (Subhan Dev)</strong>. All rights reserved.</p>
+        <p>&copy; 2026 <strong>Shaik Subhan Basha</strong> &mdash; Software Development &bull; Artificial Intelligence &bull; Generative AI</p>
     </footer>
 
-    <!-- INTERACTIVE CERTIFICATE MODAL VIEWER -->
-    <div id="certificateModal" class="modal">
+    <!-- Certificate PDF Modal -->
+    <div id="certificateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 id="modalTitle">Certificate Viewer</h4>
-                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close certificate viewer">&times;</button>
             </div>
             <iframe id="certificateFrame" src="" title="Certificate Preview"></iframe>
         </div>
+    </div>
+
+    <!-- Placeholder Notification Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="toastMessage"></span>
     </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({
-            duration: 800,
+            duration: 650,
             once: true,
-            offset: 80
+            offset: 60
         });
     </script>
     <script src="script.js"></script>
